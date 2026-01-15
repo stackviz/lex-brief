@@ -1,0 +1,22 @@
+<svg width="150" height="32" viewBox="0 0 150 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap');
+      .text { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-weight: 700; }
+    </style>
+  </defs>
+  
+  <!-- Logo Mark: Abstract Column/Document Monogram -->
+  <g fill="none" fill-rule="evenodd">
+    <!-- Primary Pillar/Spine -->
+    <path d="M6,2 L12,2 C13.1045695,2 14,2.8954305 14,4 L14,28 C14,29.1045695 13.1045695,30 12,30 L6,30 C4.8954305,30 4,29.1045695 4,28 L4,4 C4,2.8954305 4.8954305,2 6,2 Z" fill="#0B2A4A"/>
+    
+    <!-- Secondary Shape: The "Balance" or "Brief" page -->
+    <path d="M16,6 L26,6 C27.1045695,6 28,6.8954305 28,8 L28,12 C28,13.1045695 27.1045695,14 26,14 L16,14 L16,6 Z" fill="#0EA5E9" opacity="0.9"/>
+    <path d="M16,18 L24,18 C25.1045695,18 26,18.8954305 26,20 L26,24 C26,25.1045695 25.1045695,26 24,26 L16,26 L16,18 Z" fill="#0B2A4A" opacity="0.8"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="38" y="23" class="text" font-size="20" fill="#0B2A4A" letter-spacing="-0.03em">Lex</text>
+  <text x="73" y="23" class="text" font-size="20" fill="#475569" font-weight="500" letter-spacing="-0.02em">Brief</text>
+</svg>
