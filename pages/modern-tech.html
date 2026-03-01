@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lex Brief — Kenyan Legal Intelligence, Daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #060B18;
+      --bg2:     #0A1020;
+      --sur:     #0D1526;
+      --sur2:    #111C30;
+      --bdr:     rgba(255,255,255,0.07);
+      --bdr2:    rgba(255,255,255,0.13);
+      --t1:      #EDF2F8;
+      --t2:      #8DA4BE;
+      --t3:      #3D5470;
+      --teal:    #0D9488;
+      --teal-l:  #14B8A6;
+      --blue:    #3B82F6;
+      --amber:   #F59E0B;
+      --red:     #EF4444;
+    }
+
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--t1);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Background atmosphere ── */
+    .atmo {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .atmo-blob1 {
+      position: absolute;
+      width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,.14) 0%, transparent 65%);
+      top: -300px; right: -200px;
+    }
+    .atmo-blob2 {
+      position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.10) 0%, transparent 65%);
+      bottom: -200px; left: -100px;
+    }
+    .atmo-blob3 {
+      position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,158,11,.06) 0%, transparent 65%);
+      top: 50%; left: 40%;
+    }
+    .grid-lines {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid var(--bdr);
+      background: rgba(6,11,24,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 28px; height: 28px;
+      background: var(--sur2);
+      border: 1px solid var(--bdr2);
+      border-radius: 7px;
+      display: grid; place-items: center;
+    }
+    .nav-wordmark {
+      font-family: 'Fraunces', serif;
+      font-size: 17px; font-weight: 400;
+      color: var(--t1); letter-spacing: -0.01em;
+    }
+    .nav-wordmark span { color: var(--t2); }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+    }
+    .nav-link {
+      font-size: 13px; font-weight: 500;
+      color: var(--t2); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--t1); }
+    .nav-cta {
+      display: inline-flex; align-items: center;
+      background: var(--teal); color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 7px 18px; border-radius: 7px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--teal-l); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex; align-items: center;
+      padding: 80px 0 60px;
+      position: relative;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(13,148,136,0.1);
+      border: 1px solid rgba(13,148,136,0.25);
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .7s .1s forwards;
+    }
+    .hero-kicker::before {
+      content: ''; display: block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(46px, 7vw, 80px);
+      font-weight: 300;
+      line-height: 1.04; letter-spacing: -0.03em;
+      color: var(--t1); margin-bottom: 24px;
+      opacity: 0; animation: fadeUp .8s .2s forwards;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--teal-l), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 17px; line-height: 1.72; color: var(--t2);
+      max-width: 540px; margin-bottom: 40px;
+      opacity: 0; animation: fadeUp .8s .32s forwards;
+    }
+    .hero-form {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .8s .44s forwards;
+    }
+    .hero-input {
+      flex: 1; min-width: 240px;
+      background: var(--sur);
+      border: 1px solid var(--bdr2);
+      color: var(--t1);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; padding: 13px 18px;
+      border-radius: 10px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .hero-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.15); }
+    .hero-input::placeholder { color: var(--t3); }
+    .hero-btn {
+      background: var(--teal);
+      color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 600;
+      padding: 13px 26px; border-radius: 10px;
+      border: none; cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .hero-btn:hover {
+      background: var(--teal-l);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(13,148,136,.3);
+    }
+    .hero-note {
+      font-size: 12px; color: var(--t3);
+      margin-top: 12px;
+      opacity: 0; animation: fadeUp .8s .54s forwards;
+    }
+
+    /* Social proof tag line */
+    .hero-proof {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 28px;
+      opacity: 0; animation: fadeUp .8s .5s forwards;
+    }
+    .proof-avatars { display: flex; }
+    .proof-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -6px; font-size: 12px;
+      display: grid; place-items: center;
+      background: var(--sur2);
+      color: var(--t2);
+    }
+    .proof-avatar:first-child { margin-left: 0; }
+    .proof-text { font-size: 13px; color: var(--t2); }
+    .proof-text strong { color: var(--t1); }
+
+    /* ── STATS ── */
+    .stats-bar {
+      border-top: 1px solid var(--bdr);
+      border-bottom: 1px solid var(--bdr);
+      padding: 0; margin: 0 0 100px;
+      background: rgba(255,255,255,0.02);
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 28px 32px;
+      border-right: 1px solid var(--bdr);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Fraunces', serif;
+      font-size: 38px; font-weight: 300;
+      color: var(--t1); line-height: 1;
+      letter-spacing: -0.03em; margin-bottom: 6px;
+    }
+    .stat-number span { color: var(--teal); }
+    .stat-label { font-size: 13px; color: var(--t2); }
+
+    /* ── SECTION HEADER ── */
+    .sec-hdr { margin-bottom: 48px; }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ''; display: block; width: 22px; height: 1px; background: var(--teal); }
+    .sec-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 300; letter-spacing: -0.025em;
+      color: var(--t1); line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .sec-sub { font-size: 16px; color: var(--t2); line-height: 1.65; max-width: 540px; }
+
+    /* ── BENTO FEATURES ── */
+    .features { padding: 0 0 100px; }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--sur);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .bento-card:hover { border-color: var(--bdr2); transform: translateY(-2px); }
+    .bento-wide { grid-column: span 2; }
+    .bento-card .card-glow {
+      position: absolute; pointer-events: none;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,.1) 0%, transparent 70%);
+      top: -60px; right: -40px;
+    }
+    .bento-icon {
+      width: 40px; height: 40px;
+      background: rgba(13,148,136,0.12);
+      border: 1px solid rgba(13,148,136,0.25);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      margin-bottom: 18px;
+      color: var(--teal);
+    }
+    .bento-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px; font-weight: 400;
+      color: var(--t1); letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .bento-desc { font-size: 14px; line-height: 1.65; color: var(--t2); }
+
+    /* Wide card extra visual */
+    .bento-visual {
+      margin-top: 24px;
+      display: flex; gap: 8px;
+    }
+    .bento-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.05em;
+      padding: 5px 12px; border-radius: 100px;
+      border: 1px solid var(--bdr2);
+      color: var(--t2);
+    }
+    .bento-pill.active { background: rgba(13,148,136,.12); border-color: rgba(13,148,136,.3); color: var(--teal); }
+
+    /* Coverage card chips */
+    .coverage-grid {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+    .cov-chip {
+      font-size: 12px; padding: 4px 12px;
+      background: var(--sur2); border: 1px solid var(--bdr);
+      border-radius: 6px; color: var(--t2);
+    }
+
+    /* ── BRIEF PREVIEW ── */
+    .brief-section { padding: 0 0 100px; }
+    .brief-card {
+      background: var(--sur);
+      border: 1px solid var(--bdr);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .brief-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px;
+      background: var(--sur2);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .brief-dots { display: flex; gap: 6px; }
+    .brief-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .brief-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--t3);
+    }
+    .brief-content { padding: 32px; }
+    .brief-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .brief-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px;
+      background: rgba(59,130,246,.15);
+      border: 1px solid rgba(59,130,246,.3);
+      color: var(--blue);
+    }
+    .brief-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: var(--t3);
+    }
+    .brief-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 400; letter-spacing: -0.02em;
+      color: var(--t1); margin-bottom: 16px;
+    }
+    .brief-rule { height: 1px; background: var(--bdr); margin: 20px 0; }
+    .brief-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 8px;
+    }
+    .brief-body { font-size: 15px; line-height: 1.75; color: var(--t2); margin-bottom: 16px; }
+    .brief-implication {
+      background: rgba(13,148,136,.07);
+      border: 1px solid rgba(13,148,136,.18);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .brief-implication p { font-size: 14px; line-height: 1.65; color: var(--t2); }
+    .brief-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+    }
+    .brief-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.04em;
+      padding: 4px 12px; border-radius: 6px;
+      background: var(--sur2); border: 1px solid var(--bdr);
+      color: var(--t3);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 0 0 100px; }
+    .test-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .test-card {
+      background: var(--sur);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 30px;
+      position: relative; overflow: hidden;
+      transition: border-color .25s;
+    }
+    .test-card:hover { border-color: var(--bdr2); }
+    .test-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 17px; font-weight: 300;
+      font-style: italic;
+      line-height: 1.6; color: var(--t1);
+      margin-bottom: 22px;
+    }
+    .test-quote::before { content: '"'; }
+    .test-quote::after  { content: '"'; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--sur2); border: 1px solid var(--bdr2);
+      display: grid; place-items: center;
+      font-size: 14px; color: var(--t2);
+    }
+    .test-name { font-size: 14px; font-weight: 600; color: var(--t1); }
+    .test-role { font-size: 12px; color: var(--t3); margin-top: 2px; }
+    .test-stars { color: var(--amber); font-size: 13px; margin-bottom: 14px; }
+
+    /* ── CTA SECTION ── */
+    .cta-section { padding: 0 0 100px; }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(13,148,136,.1) 0%, rgba(59,130,246,.08) 100%);
+      border: 1px solid rgba(13,148,136,.25);
+      border-radius: 20px;
+      padding: 64px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,.12) 0%, transparent 70%);
+      top: -150px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cta-card h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 300; letter-spacing: -0.03em;
+      color: var(--t1); margin-bottom: 14px;
+    }
+    .cta-card h2 em { font-style: italic; color: var(--teal-l); }
+    .cta-card p { font-size: 16px; color: var(--t2); margin-bottom: 36px; }
+    .cta-form { display: flex; gap: 10px; max-width: 480px; margin: 0 auto; }
+    .cta-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--bdr2);
+      color: var(--t1);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; padding: 13px 18px;
+      border-radius: 10px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .cta-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.15); }
+    .cta-input::placeholder { color: var(--t3); }
+    .cta-btn {
+      background: var(--teal); color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 600;
+      padding: 13px 24px; border-radius: 10px;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: background .2s, transform .15s;
+    }
+    .cta-btn:hover { background: var(--teal-l); transform: translateY(-1px); }
+    .cta-legal { font-size: 12px; color: var(--t3); margin-top: 12px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--bdr);
+      padding: 36px 0;
+      position: relative; z-index: 1;
+    }
+    .foot-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .foot-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .foot-wordmark {
+      font-family: 'Fraunces', serif;
+      font-size: 16px; font-weight: 400; color: var(--t2);
+    }
+    .foot-links { display: flex; gap: 22px; }
+    .foot-link { font-size: 13px; color: var(--t3); text-decoration: none; transition: color .2s; }
+    .foot-link:hover { color: var(--t2); }
+    .foot-copy { font-size: 12px; color: var(--t3); margin-top: 4px; }
+    .back-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.06em;
+      color: var(--t3); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--t2); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .bento-wide { grid-column: 1 / -1; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--bdr); }
+      .stat:nth-child(2n) { }
+      .stat:last-child { border-bottom: none; }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { min-height: 80vh; padding: 60px 0 40px; }
+      .bento { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .cta-form { flex-direction: column; }
+      .cta-card { padding: 40px 24px; }
+      .wrap { padding: 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="atmo">
+    <div class="atmo-blob1"></div>
+    <div class="atmo-blob2"></div>
+    <div class="atmo-blob3"></div>
+  </div>
+  <div class="grid-lines"></div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="wrap">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="1" width="4" height="12" rx="1.2" fill="#94A3B8"/>
+              <rect x="7" y="2.5" width="6" height="3.5" rx="1.2" fill="#0EA5E9" opacity="0.9"/>
+              <rect x="7" y="8" width="5" height="3.5" rx="1.2" fill="#94A3B8" opacity="0.55"/>
+            </svg>
+          </div>
+          <span class="nav-wordmark">Lex <span>Brief</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#preview" class="nav-link">Sample Brief</a>
+          <a href="#subscribe" class="nav-link">Subscribe</a>
+        </div>
+        <a href="#subscribe" class="nav-cta">Get daily briefs →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-kicker">Kenyan Legal Intelligence</div>
+        <h1>Stay ahead of every<br>ruling, bill &amp; <em>regulation.</em></h1>
+        <p class="hero-sub">Expert-curated summaries of Kenyan court decisions, legislation, gazette notices, and regulatory updates — delivered to your inbox by 7 AM EAT, every weekday.</p>
+        <div class="hero-form" id="subscribe">
+          <input type="email" class="hero-input" placeholder="your@firm.co.ke" autocomplete="email">
+          <button class="hero-btn">Start Reading Free →</button>
+        </div>
+        <p class="hero-note">No credit card required · Cancel anytime · Join 10,000+ legal professionals</p>
+        <div class="hero-proof">
+          <div class="proof-avatars">
+            <div class="proof-avatar">A</div>
+            <div class="proof-avatar">K</div>
+            <div class="proof-avatar">M</div>
+            <div class="proof-avatar">W</div>
+          </div>
+          <span class="proof-text">Trusted by lawyers at <strong>top firms</strong> across Kenya</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="wrap">
+      <div class="stats-inner">
+        <div class="stat">
+          <div class="stat-number">10<span>K+</span></div>
+          <div class="stat-label">Legal professionals subscribed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4<span>+</span></div>
+          <div class="stat-label">Years of daily coverage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5<span>min</span></div>
+          <div class="stat-label">Average read time per brief</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">7<span>am</span></div>
+          <div class="stat-label">Daily delivery time (EAT)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Bento -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <p class="eyebrow">What you get</p>
+        <h2 class="sec-title">Everything that matters<br>in Kenyan law — nothing that doesn't.</h2>
+        <p class="sec-sub">Six coverage pillars curated by practicing advocates and legal researchers, verified against primary sources daily.</p>
+      </div>
+
+      <div class="bento">
+        <!-- Wide: Case Law -->
+        <div class="bento-card bento-wide">
+          <div class="card-glow"></div>
+          <div class="bento-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="bento-title">Case Law Summaries</div>
+          <p class="bento-desc">Supreme Court, Court of Appeal, High Court, and tribunal decisions — summarized to their holding, ratio, and practice implication. Every significant ruling, every day.</p>
+          <div class="bento-visual">
+            <span class="bento-pill active">Supreme Court</span>
+            <span class="bento-pill active">High Court</span>
+            <span class="bento-pill">Court of Appeal</span>
+            <span class="bento-pill">Tribunals</span>
+          </div>
+        </div>
+
+        <!-- Standard: Legislative -->
+        <div class="bento-card">
+          <div class="bento-icon" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25);color:var(--blue)">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+            </svg>
+          </div>
+          <div class="bento-title">Legislative Tracker</div>
+          <p class="bento-desc">Bills, amendments, committee reports, and readings tracked through parliament. Know what's moving before it becomes law.</p>
+        </div>
+
+        <!-- Standard: Gazette -->
+        <div class="bento-card">
+          <div class="bento-icon" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.25);color:var(--amber)">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+          </div>
+          <div class="bento-title">Gazette Notices</div>
+          <p class="bento-desc">Judicial appointments, subsidiary legislation, and official publications from the Kenya Gazette, every issue.</p>
+        </div>
+
+        <!-- Wide: Coverage breadth -->
+        <div class="bento-card bento-wide">
+          <div class="bento-icon" style="background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.22);color:var(--red)">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="bento-title">Regulatory Updates</div>
+          <p class="bento-desc">CMA, CBK, Competition Authority, EPRA, and all major Kenyan regulators. Compliance requirements, new rules, and enforcement actions.</p>
+          <div class="coverage-grid">
+            <span class="cov-chip">CBK</span>
+            <span class="cov-chip">CMA</span>
+            <span class="cov-chip">EPRA</span>
+            <span class="cov-chip">CA</span>
+            <span class="cov-chip">KEBS</span>
+            <span class="cov-chip">NHIF</span>
+            <span class="cov-chip">NTSA</span>
+            <span class="cov-chip">KRA</span>
+          </div>
+        </div>
+
+        <!-- Standard: Verified sources -->
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="bento-title">Verified Primary Sources</div>
+          <p class="bento-desc">Every brief is cross-checked against Kenya Law, the official Judiciary portal, and primary documents before publication.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Brief -->
+  <section class="brief-section" id="preview">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <p class="eyebrow">Sample brief</p>
+        <h2 class="sec-title">This is what you'll read<br>every morning.</h2>
+        <p class="sec-sub">Clear, precise, and actionable. No filler, no noise.</p>
+      </div>
+
+      <div class="brief-card">
+        <div class="brief-card-header">
+          <div class="brief-dots">
+            <div class="brief-dot" style="background:#FF5F57"></div>
+            <div class="brief-dot" style="background:#FFBD2E"></div>
+            <div class="brief-dot" style="background:#28C840"></div>
+          </div>
+          <span class="brief-label">Lex Brief · Monday 23 Feb 2026 · Supreme Court</span>
+        </div>
+        <div class="brief-content">
+          <div class="brief-meta">
+            <span class="brief-badge">Constitutional Law</span>
+            <span class="brief-date">23 Feb 2026</span>
+          </div>
+          <h3 class="brief-title">Republic v. Ahmad & Others — New Digital Privacy Precedent</h3>
+          <div class="brief-rule"></div>
+          <p class="brief-section-label">Holding</p>
+          <p class="brief-body">The Supreme Court held (5:2) that evidence obtained from personal digital devices without a specific warrant detailing the scope of search is inadmissible. The majority found this violated Article 31 of the Constitution, setting new evidentiary burden standards for the DCI.</p>
+          <p class="brief-section-label">Practice Implication</p>
+          <div class="brief-implication">
+            <p>Criminal practitioners should immediately review pending cases involving digital evidence obtained without particularized warrants. Applications to exclude such evidence may now succeed at pre-trial. Prosecutors must ensure all future DCI digital warrants specify the type of data, the devices to be searched, and the time period covered.</p>
+          </div>
+          <div class="brief-tags">
+            <span class="brief-tag">Digital Privacy</span>
+            <span class="brief-tag">Criminal Procedure</span>
+            <span class="brief-tag">Constitutional Law</span>
+            <span class="brief-tag">Evidence</span>
+            <span class="brief-tag">Article 31</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <p class="eyebrow">What subscribers say</p>
+        <h2 class="sec-title">Trusted by Kenya's<br>legal community.</h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">Lex Brief has completely changed how I start my day. I used to spend an hour scanning various sources — now I get everything that matters in five minutes. Indispensable.</p>
+          <div class="test-author">
+            <div class="test-avatar">AK</div>
+            <div>
+              <div class="test-name">Amina Kipkoech</div>
+              <div class="test-role">Senior Associate, Nairobi Commercial Bar</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-quote">The practice implications section is worth the subscription alone. It's not just what happened — it's what it means for my clients. I recommend it to every practitioner I know.</p>
+          <div class="test-author">
+            <div class="test-avatar">MW</div>
+            <div>
+              <div class="test-name">Moses Waweru</div>
+              <div class="test-role">Advocate, High Court of Kenya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="wrap">
+      <div class="cta-card">
+        <h2>Join <em>10,000+</em><br>Kenyan legal professionals.</h2>
+        <p>Get the daily brief that keeps you ahead. Start free, cancel anytime.</p>
+        <div class="cta-form">
+          <input type="email" class="cta-input" placeholder="your@firm.co.ke" autocomplete="email">
+          <button class="cta-btn">Get Started →</button>
+        </div>
+        <p class="cta-legal">No credit card required · Delivered by 7 AM EAT · Unsubscribe anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-inner">
+        <div>
+          <div class="foot-logo">
+            <div class="nav-logo-icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="1" width="4" height="12" rx="1.2" fill="#94A3B8"/>
+                <rect x="7" y="2.5" width="6" height="3.5" rx="1.2" fill="#0EA5E9" opacity="0.9"/>
+                <rect x="7" y="8" width="5" height="3.5" rx="1.2" fill="#94A3B8" opacity="0.55"/>
+              </svg>
+            </div>
+            <span class="foot-wordmark">Lex Brief</span>
+          </div>
+          <p class="foot-copy" style="margin-top:8px;margin-left:2px">&copy; 2026 Lex Brief Intelligence Ltd.</p>
+        </div>
+        <nav class="foot-links">
+          <a href="../privacy.html" class="foot-link">Privacy</a>
+          <a href="../terms.html" class="foot-link">Terms</a>
+          <a href="mailto:hello@lexbrief.co.ke" class="foot-link">Contact</a>
+        </nav>
+        <a href="../index.html" class="back-link">← Back to design options</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

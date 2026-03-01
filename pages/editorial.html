@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lex Brief — The Kenyan Legal Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #F6F2EC;
+      --cream2:   #EDE8E0;
+      --ink:      #141210;
+      --ink2:     #3A3530;
+      --ink3:     #7A716A;
+      --rule:     #C8C0B4;
+      --rule2:    #E2DCD6;
+      --red:      #B91C1C;
+      --red2:     #DC2626;
+      --gold:     #92400E;
+    }
+
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 36px; }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 36px; }
+
+    /* ── ACCENT TOP BAR ── */
+    .accent-bar { height: 4px; background: var(--red); }
+
+    /* ── TOP METADATA STRIP ── */
+    .meta-strip {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      background: var(--cream2);
+    }
+    .meta-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; letter-spacing: 0.06em;
+      color: var(--ink3);
+    }
+    .meta-source { font-style: italic; }
+
+    /* ── MASTHEAD ── */
+    .masthead { padding: 32px 0 24px; text-align: center; }
+    .masthead-kicker {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 12px;
+    }
+    .masthead-title {
+      font-size: clamp(52px, 10vw, 96px);
+      font-weight: 700; letter-spacing: -0.04em;
+      line-height: 0.92; color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .masthead-tagline {
+      font-size: 15px; font-style: italic; color: var(--ink3);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── NAV ── */
+    .nav-rule {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0;
+      font-family: 'Lato', sans-serif;
+    }
+    .nav-item {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink2);
+      padding: 10px 22px;
+      text-decoration: none;
+      border-right: 1px solid var(--rule);
+      transition: background .15s, color .15s;
+    }
+    .nav-item:first-child { border-left: 1px solid var(--rule); }
+    .nav-item:hover { background: var(--ink); color: var(--cream); }
+    .nav-item.is-cta {
+      background: var(--red); color: #fff;
+      border-color: var(--red);
+    }
+    .nav-item.is-cta:hover { background: var(--red2); }
+    .back-nav {
+      position: absolute; left: 36px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px; letter-spacing: 0.08em;
+      color: var(--ink3);
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+      transition: color .2s;
+    }
+    .back-nav:hover { color: var(--ink); }
+    .nav-container { position: relative; }
+
+    /* ── HERO / LEAD STORY ── */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 3px double var(--rule);
+    }
+    .hero-layout {
+      display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: start;
+    }
+    .hero-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 16px;
+    }
+    .hero-headline {
+      font-size: clamp(34px, 5.5vw, 58px);
+      font-weight: 500; line-height: 1.06;
+      letter-spacing: -0.025em; color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-standfirst {
+      font-size: 17px; line-height: 1.65;
+      color: var(--ink2); font-style: italic;
+      border-left: 3px solid var(--red);
+      padding-left: 18px; margin-bottom: 28px;
+    }
+    .hero-rule { height: 1px; background: var(--rule2); margin: 24px 0; }
+
+    /* Email form – editorial style */
+    .subscribe-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 10px;
+    }
+    .subscribe-form { display: flex; gap: 0; }
+    .sub-input {
+      flex: 1;
+      font-family: 'EB Garamond', serif;
+      font-size: 15px; color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 11px 16px;
+      border-right: none; outline: none;
+      transition: border-color .2s;
+    }
+    .sub-input:focus { border-color: var(--ink2); }
+    .sub-input::placeholder { color: var(--ink3); font-style: italic; }
+    .sub-btn {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--red); color: #fff;
+      border: 1px solid var(--red);
+      padding: 11px 22px; cursor: pointer;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .sub-btn:hover { background: var(--ink); border-color: var(--ink); }
+    .sub-note {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; color: var(--ink3);
+      margin-top: 8px; font-style: italic;
+    }
+
+    /* Hero right column */
+    .hero-right { padding-left: 48px; border-left: 1px solid var(--rule); }
+    .hr-title {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 16px;
+    }
+    .stat-list { list-style: none; }
+    .stat-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule2);
+      display: flex; gap: 16px; align-items: baseline;
+    }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-num {
+      font-size: 36px; font-weight: 400;
+      color: var(--ink); line-height: 1;
+      letter-spacing: -0.03em; flex-shrink: 0;
+    }
+    .stat-num sup { font-size: 18px; }
+    .stat-desc { font-size: 14px; color: var(--ink3); font-style: italic; }
+
+    /* ── SECOND RULE ── */
+    .dbl-rule {
+      border-top: 3px double var(--rule);
+      margin: 40px 0;
+    }
+
+    /* ── FEATURE COLUMNS ── */
+    .features { padding: 0 0 44px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .col-divider { border-left: 1px solid var(--rule); padding-left: 36px; }
+    .feature-kicker {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 10px;
+    }
+    .feature-title {
+      font-size: 22px; font-weight: 500;
+      letter-spacing: -0.02em; line-height: 1.2;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .feature-body {
+      font-size: 15px; line-height: 1.7; color: var(--ink2);
+    }
+
+    /* ── LIVE FEED ── */
+    .live-feed { padding: 0 0 48px; }
+    .feed-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .feed-hdr-left { display: flex; align-items: center; gap: 16px; }
+    .feed-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink3);
+    }
+    .live-dot::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #16a34a;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .feed-source-tag {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; color: var(--ink3);
+      font-style: italic;
+    }
+    .feed-search-wrap { display: flex; gap: 0; }
+    .feed-search {
+      font-family: 'EB Garamond', serif;
+      font-size: 14px; color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 8px 14px; width: 240px;
+      border-right: none; outline: none;
+    }
+    .feed-search:focus { border-color: var(--ink2); }
+    .feed-search::placeholder { color: var(--ink3); font-style: italic; }
+    .feed-search-btn {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--ink); color: var(--cream);
+      border: 1px solid var(--ink);
+      padding: 8px 16px; cursor: pointer;
+      transition: background .15s;
+    }
+    .feed-search-btn:hover { background: var(--red); border-color: var(--red); }
+
+    .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .feed-card {
+      padding: 20px 24px 20px 0;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule2);
+    }
+    .feed-card:nth-child(3n) { border-right: none; padding-right: 0; }
+    .feed-card:nth-child(3n+2) { padding-left: 24px; }
+    .feed-card:nth-child(3n) { padding-left: 24px; }
+    .feed-card:nth-last-child(-n+3) { border-bottom: none; }
+    .fc-court {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 7px;
+    }
+    .fc-title {
+      font-size: 17px; font-weight: 500;
+      line-height: 1.25; letter-spacing: -0.01em;
+      color: var(--ink); margin-bottom: 5px;
+    }
+    .fc-citation {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; color: var(--ink3);
+      margin-bottom: 10px;
+    }
+    .fc-excerpt {
+      font-size: 14px; line-height: 1.65;
+      color: var(--ink2); margin-bottom: 12px;
+    }
+    .fc-link {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--red); text-decoration: none;
+      transition: color .15s;
+    }
+    .fc-link:hover { color: var(--ink); }
+    .feed-footer {
+      margin-top: 20px; padding-top: 16px;
+      border-top: 1px solid var(--rule2);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .feed-footer-link {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink3); text-decoration: none;
+      transition: color .15s;
+    }
+    .feed-footer-link:hover { color: var(--ink); }
+    .feed-loading {
+      grid-column: 1/-1;
+      text-align: center; padding: 48px 0;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px; color: var(--ink3);
+      font-style: italic;
+    }
+    .feed-skeleton {
+      background: linear-gradient(90deg, var(--cream2) 25%, var(--rule2) 50%, var(--cream2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 2px; height: 12px; margin-bottom: 8px;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .feed-skeleton.wide { width: 100%; }
+    .feed-skeleton.med  { width: 70%; }
+    .feed-skeleton.short{ width: 45%; }
+
+    /* ── SAMPLE BRIEF ── */
+    .brief-section { padding: 40px 0; border-top: 1px solid var(--rule); }
+    .brief-hdr-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .brief-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .brief-date-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; color: var(--ink3);
+    }
+    .brief-paper {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--ink);
+      padding: 40px 44px;
+    }
+    .bp-kicker {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 10px;
+    }
+    .bp-title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 500; letter-spacing: -0.02em; line-height: 1.1;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .bp-meta {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; color: var(--ink3);
+      margin-bottom: 18px;
+    }
+    .bp-rule { height: 1px; background: var(--rule2); margin: 20px 0; }
+    .bp-section {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 8px;
+    }
+    .bp-body {
+      font-size: 16px; line-height: 1.78; color: var(--ink2);
+      margin-bottom: 20px;
+      column-count: 2; column-gap: 32px;
+    }
+    .bp-impl {
+      column-count: 1;
+      background: var(--cream2);
+      border: 1px solid var(--rule2);
+      border-left: 3px solid var(--red);
+      padding: 18px 22px;
+      font-size: 15px; line-height: 1.7; color: var(--ink2);
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote-section { padding: 40px 0; border-top: 3px double var(--rule); }
+    .pull-quote-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    }
+    .pull-quote {
+      padding: 0;
+    }
+    blockquote {
+      font-size: clamp(20px, 3vw, 28px);
+      font-style: italic; font-weight: 400;
+      line-height: 1.45; color: var(--ink);
+      border-left: none;
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 20px;
+    }
+    blockquote::before {
+      content: '';
+      position: absolute; left: 0; top: 6px; bottom: 6px;
+      width: 3px; background: var(--red);
+    }
+    .quote-author {
+      font-family: 'Lato', sans-serif;
+      font-size: 13px; color: var(--ink3);
+    }
+    .quote-author strong { color: var(--ink2); font-weight: 700; display: block; margin-bottom: 2px; }
+
+    blockquote.small {
+      font-size: clamp(17px, 2.5vw, 22px);
+    }
+
+    /* ── SUBSCRIBE SECTION ── */
+    .subscribe-section {
+      background: var(--ink);
+      padding: 60px 0;
+      margin-top: 40px;
+    }
+    .sub-inner { text-align: center; }
+    .sub-kicker {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rule); margin-bottom: 16px;
+    }
+    .sub-headline {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 500; letter-spacing: -0.03em; line-height: 1.1;
+      color: var(--cream); margin-bottom: 14px;
+    }
+    .sub-standfirst {
+      font-size: 17px; font-style: italic; color: var(--rule);
+      max-width: 520px; margin: 0 auto 32px; line-height: 1.6;
+    }
+    .sub-form-center {
+      display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+    }
+    .sub-input-dark {
+      flex: 1;
+      font-family: 'EB Garamond', serif;
+      font-size: 15px; color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--cream);
+      padding: 13px 18px;
+      border-right: none; outline: none;
+    }
+    .sub-btn-dark {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--red); color: #fff;
+      border: 2px solid var(--red);
+      padding: 13px 24px; cursor: pointer; white-space: nowrap;
+      transition: background .2s;
+    }
+    .sub-btn-dark:hover { background: var(--red2); }
+    .sub-note-dark {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; color: var(--rule);
+      margin-top: 12px; font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    .foot {
+      background: var(--cream2);
+      border-top: 3px solid var(--ink);
+      padding: 28px 0;
+    }
+    .foot-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .foot-brand {
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.03em; color: var(--ink);
+    }
+    .foot-brand span { color: var(--red); }
+    .foot-copy {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; color: var(--ink3);
+      margin-top: 4px;
+    }
+    .foot-links { display: flex; gap: 24px; align-items: center; }
+    .foot-link {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink3); text-decoration: none;
+      transition: color .2s;
+    }
+    .foot-link:hover { color: var(--ink); }
+    .foot-back {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; letter-spacing: 0.06em;
+      color: var(--ink3); text-decoration: none;
+      transition: color .2s;
+    }
+    .foot-back:hover { color: var(--ink); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1fr; }
+      .hero-right { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 0; }
+      .cols-3 { grid-template-columns: 1fr; }
+      .col-divider { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 28px; }
+      .pull-quote-inner { grid-template-columns: 1fr; }
+      .bp-body { column-count: 1; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; }
+      .wrap-narrow { padding: 0 20px; }
+      .brief-paper { padding: 28px 22px; }
+      .nav-inner { overflow-x: auto; }
+      .sub-form-center { flex-direction: column; }
+      .sub-input-dark { border-right: 2px solid var(--cream); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accent Bar -->
+  <div class="accent-bar"></div>
+
+  <!-- Metadata Strip -->
+  <div class="meta-strip">
+    <div class="wrap">
+      <div class="meta-inner">
+        <span>Vol. IV, No. 21 · Monday, 23 February 2026 · Nairobi, Kenya</span>
+        <span class="meta-source">Sources: Kenya Law · Judiciary of Kenya · Kenya Gazette · Parliament</span>
+        <span>Est. 2022</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="wrap">
+      <p class="masthead-kicker">The Kenyan Legal Record</p>
+      <h1 class="masthead-title">LEX BRIEF</h1>
+      <p class="masthead-tagline">Jurisprudence, Legislation &amp; Regulatory Intelligence — Delivered Daily</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav-rule">
+    <div class="wrap nav-container">
+      <a href="../index.html" class="back-nav">← Design options</a>
+      <nav class="nav-inner">
+        <a href="#features" class="nav-item">Case Law</a>
+        <a href="#features" class="nav-item">Legislation</a>
+        <a href="#features" class="nav-item">Regulatory</a>
+        <a href="#features" class="nav-item">Gazette</a>
+        <a href="#subscribe" class="nav-item is-cta">Subscribe Free →</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="subscribe">
+    <div class="wrap">
+      <div class="hero-layout">
+        <!-- Lead column -->
+        <div class="hero-left">
+          <p class="hero-label">Daily Legal Briefing</p>
+          <h2 class="hero-headline">The legal developments shaping Kenya — explained clearly, delivered daily.</h2>
+          <p class="hero-standfirst">Jurisprudence, legislation, and regulatory updates. Verified against primary sources. Written by practicing advocates. Ready at 7 AM every weekday.</p>
+          <div class="hero-rule"></div>
+          <p class="subscribe-label">Start your free subscription</p>
+          <div class="subscribe-form">
+            <input type="email" class="sub-input" placeholder="your email address…" autocomplete="email">
+            <button class="sub-btn">Subscribe →</button>
+          </div>
+          <p class="sub-note">No credit card · No spam · Cancel anytime · Delivered 7 AM EAT</p>
+        </div>
+
+        <!-- Right column: Stats -->
+        <div class="hero-right">
+          <p class="hr-title">By the numbers</p>
+          <ul class="stat-list">
+            <li class="stat-item">
+              <span class="stat-num">10<sup>K+</sup></span>
+              <span class="stat-desc">legal professionals subscribe across Kenya and the region</span>
+            </li>
+            <li class="stat-item">
+              <span class="stat-num">4+</span>
+              <span class="stat-desc">years of uninterrupted daily publication</span>
+            </li>
+            <li class="stat-item">
+              <span class="stat-num">5</span>
+              <span class="stat-desc">minutes average read time. All you need.</span>
+            </li>
+            <li class="stat-item">
+              <span class="stat-num">7<sup>am</sup></span>
+              <span class="stat-desc">daily delivery. In your inbox before your first cup.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features: 3 columns -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="dbl-rule"></div>
+      <div class="cols-3">
+        <div>
+          <p class="feature-kicker">Case Law</p>
+          <h3 class="feature-title">Every significant ruling — held and explained.</h3>
+          <p class="feature-body">Supreme Court, Court of Appeal, High Court, and tribunal decisions summarized to their holding, ratio, and practice implication. We tell you not just what happened, but what it means for your practice.</p>
+        </div>
+        <div class="col-divider">
+          <p class="feature-kicker">Legislation & Parliament</p>
+          <h3 class="feature-title">Track bills from first reading to royal assent.</h3>
+          <p class="feature-body">Finance bills, constitutional amendments, subsidiary legislation — we track every stage through parliament and the Senate. Know what is moving before it becomes law, and how it affects your clients.</p>
+        </div>
+        <div class="col-divider">
+          <p class="feature-kicker">Regulatory & Gazette</p>
+          <h3 class="feature-title">CBK, CMA, CA — the regulators that matter.</h3>
+          <p class="feature-body">Compliance requirements, enforcement actions, judicial appointments from the Gazette, and new regulations from Kenya's major regulatory bodies. Verified against official primary sources before every publication.</p>
+        </div>
+      </div>
+      <div class="dbl-rule"></div>
+    </div>
+  </section>
+
+  <!-- Live Feed: Kenya Law -->
+  <section class="live-feed" id="caselaw">
+    <div class="wrap">
+
+      <div class="feed-hdr">
+        <div class="feed-hdr-left">
+          <span class="feed-label">Today's Judgments</span>
+          <span class="live-dot" id="liveIndicator">Live from Kenya Law</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="feed-source-tag" id="feedSourceTag"></span>
+          <div class="feed-search-wrap">
+            <input type="text" class="feed-search" id="feedSearch" placeholder="search judgments…">
+            <button class="feed-search-btn" id="feedSearchBtn">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-grid" id="feedGrid">
+        <!-- Skeleton placeholders while loading -->
+        <div class="feed-card" id="skel1">
+          <div class="feed-skeleton short" style="margin-bottom:10px;height:10px;"></div>
+          <div class="feed-skeleton wide"></div>
+          <div class="feed-skeleton med"></div>
+          <div class="feed-skeleton short" style="margin-top:4px;"></div>
+          <div style="margin-top:10px;">
+            <div class="feed-skeleton wide" style="height:10px;"></div>
+            <div class="feed-skeleton wide" style="height:10px;"></div>
+            <div class="feed-skeleton med"  style="height:10px;"></div>
+          </div>
+        </div>
+        <div class="feed-card" id="skel2">
+          <div class="feed-skeleton short" style="margin-bottom:10px;height:10px;"></div>
+          <div class="feed-skeleton wide"></div>
+          <div class="feed-skeleton med"></div>
+          <div class="feed-skeleton short" style="margin-top:4px;"></div>
+          <div style="margin-top:10px;">
+            <div class="feed-skeleton wide" style="height:10px;"></div>
+            <div class="feed-skeleton med"  style="height:10px;"></div>
+          </div>
+        </div>
+        <div class="feed-card" id="skel3">
+          <div class="feed-skeleton short" style="margin-bottom:10px;height:10px;"></div>
+          <div class="feed-skeleton wide"></div>
+          <div class="feed-skeleton short" style="margin-top:4px;"></div>
+          <div style="margin-top:10px;">
+            <div class="feed-skeleton wide" style="height:10px;"></div>
+            <div class="feed-skeleton wide" style="height:10px;"></div>
+            <div class="feed-skeleton short" style="height:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-footer">
+        <span class="feed-source-tag" id="feedTimestamp"></span>
+        <a href="https://kenyalaw.org/caselaw/cases/" target="_blank" rel="noopener" class="feed-footer-link">
+          Browse all judgments at kenyalaw.org →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sample Brief -->
+  <section class="brief-section">
+    <div class="wrap">
+      <div class="brief-hdr-row">
+        <span class="brief-label">Sample Daily Brief</span>
+        <span class="brief-date-label">Monday, 23 February 2026</span>
+      </div>
+      <div class="brief-paper">
+        <p class="bp-kicker">Supreme Court · Constitutional Law · Criminal Procedure</p>
+        <h3 class="bp-title">Republic v. Ahmad &amp; Others — Digital Privacy Warrant Standard</h3>
+        <p class="bp-meta">Supreme Court of Kenya · Petition No. 4 of 2025 · Decided 21 February 2026</p>
+        <div class="bp-rule"></div>
+        <p class="bp-section">Holding</p>
+        <p class="bp-body">The Supreme Court held (5:2) that evidence obtained from personal digital devices without a specific warrant detailing the scope of search is inadmissible under Article 31 of the Constitution. The Court found that existing DCI warrant practice of issuing omnibus device search orders without particularizing the type of data, devices, or time period fell below the constitutional standard for privacy of communications and information.</p>
+        <p class="bp-section">Practice Implication</p>
+        <div class="bp-impl">
+          Criminal practitioners should immediately review all pending cases involving digital evidence obtained without particularized warrants. Applications to exclude such evidence may now succeed at pre-trial. Prosecutors must ensure all future DCI digital warrants specify the type of data, devices to be searched, and the time period covered.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pull Quotes / Testimonials -->
+  <section class="pull-quote-section">
+    <div class="wrap">
+      <div class="pull-quote-inner">
+        <div class="pull-quote">
+          <blockquote>Lex Brief has completely changed how I prepare for my day. I used to spend an hour — now I get everything that matters in five minutes. Indispensable for any practitioner.</blockquote>
+          <div class="quote-author">
+            <strong>Amina Kipkoech</strong>
+            Senior Associate · Nairobi Commercial Bar
+          </div>
+        </div>
+        <div class="pull-quote">
+          <blockquote class="small">The practice implications section is worth the subscription alone. It's not just what happened — it's what it means for my clients. I recommend it to every practitioner I know.</blockquote>
+          <div class="quote-author">
+            <strong>Moses Waweru</strong>
+            Advocate · High Court of Kenya
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe CTA -->
+  <section class="subscribe-section">
+    <div class="wrap-narrow">
+      <div class="sub-inner">
+        <p class="sub-kicker">Free to read. Priceless to know.</p>
+        <h2 class="sub-headline">Join 10,000 legal professionals.</h2>
+        <p class="sub-standfirst">Get the daily brief that keeps you ahead of every development in Kenyan law. Your first issue arrives tomorrow morning.</p>
+        <div class="sub-form-center">
+          <input type="email" class="sub-input-dark" placeholder="your email address…" autocomplete="email">
+          <button class="sub-btn-dark">Subscribe →</button>
+        </div>
+        <p class="sub-note-dark">No credit card required · Delivered 7 AM EAT · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-inner">
+        <div>
+          <div class="foot-brand">LEX <span>BRIEF</span></div>
+          <p class="foot-copy">&copy; 2026 Lex Brief Intelligence Ltd. · Nairobi, Kenya</p>
+        </div>
+        <nav class="foot-links">
+          <a href="../privacy.html" class="foot-link">Privacy</a>
+          <a href="../terms.html" class="foot-link">Terms</a>
+          <a href="mailto:hello@lexbrief.co.ke" class="foot-link">Contact</a>
+        </nav>
+        <a href="../index.html" class="foot-back">← Back to design options</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const grid      = document.getElementById('feedGrid');
+      const searchIn  = document.getElementById('feedSearch');
+      const searchBtn = document.getElementById('feedSearchBtn');
+      const sourceTag = document.getElementById('feedSourceTag');
+      const timestamp = document.getElementById('feedTimestamp');
+      const liveInd   = document.getElementById('liveIndicator');
+
+      function cardHTML(c, i) {
+        const col = i % 3;
+        return `
+          <div class="feed-card">
+            <p class="fc-court">${escH(c.court || 'Kenya Law')}</p>
+            <h3 class="fc-title">${escH(c.title)}</h3>
+            <p class="fc-citation">${escH(c.citation || '')}${c.citation && c.date ? ' · ' : ''}${escH(formatDate(c.date))}</p>
+            ${c.excerpt ? `<p class="fc-excerpt">${escH(c.excerpt)}${c.excerpt.length >= 258 ? '…' : ''}</p>` : ''}
+            <a href="${escH(c.url)}" target="_blank" rel="noopener" class="fc-link">Read judgment →</a>
+          </div>`;
+      }
+
+      function escH(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function formatDate(d) {
+        if (!d) return '';
+        try {
+          return new Date(d).toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
+        } catch(_) { return d; }
+      }
+
+      function render(cases, source) {
+        grid.innerHTML = cases.map((c, i) => cardHTML(c, i)).join('');
+
+        const isLive = source === 'live' || source === 'live-rss';
+        liveInd.style.setProperty('--dot-color', isLive ? '#16a34a' : '#92400e');
+
+        if (source === 'sample') {
+          sourceTag.textContent = 'Sample data — live feed connects at launch';
+          liveInd.innerHTML = liveInd.innerHTML.replace('Live from Kenya Law', 'Sample data');
+          liveInd.style.cssText += '; opacity:.6;';
+          // Remove pulse on dot
+          const style = document.createElement('style');
+          style.textContent = '.live-dot::before { animation: none !important; background: #92400e !important; }';
+          document.head.appendChild(style);
+        } else {
+          sourceTag.textContent = '';
+        }
+
+        const now = new Date();
+        timestamp.textContent = `Updated ${now.toLocaleTimeString('en-KE', { hour:'2-digit', minute:'2-digit' })} EAT`;
+      }
+
+      function loadFeed(query) {
+        // Show skeletons while loading
+        if (!query) {
+          grid.innerHTML = ['skel1','skel2','skel3'].map(() => `
+            <div class="feed-card">
+              <div class="feed-skeleton short" style="margin-bottom:10px;height:10px;"></div>
+              <div class="feed-skeleton wide"></div><div class="feed-skeleton med"></div>
+              <div style="margin-top:10px;">
+                <div class="feed-skeleton wide" style="height:10px;"></div>
+                <div class="feed-skeleton med" style="height:10px;"></div>
+              </div>
+            </div>`).join('');
+        }
+
+        const apiURL = '/api/kenyalaw' + (query ? `?q=${encodeURIComponent(query)}` : '');
+
+        fetch(apiURL)
+          .then(r => r.json())
+          .then(data => render(data.cases || [], data.source || 'sample'))
+          .catch(() => {
+            // Pure client-side fallback if server also unreachable
+            grid.innerHTML = `<div class="feed-loading">Unable to connect to Kenya Law. Check your connection and try again.</div>`;
+          });
+      }
+
+      // Search handlers
+      searchBtn.addEventListener('click', () => {
+        const q = searchIn.value.trim();
+        if (q) loadFeed(q);
+      });
+      searchIn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') searchBtn.click();
+      });
+
+      // Initial load
+      loadFeed('');
+    })();
+  </script>
+
+</body>
+</html>
